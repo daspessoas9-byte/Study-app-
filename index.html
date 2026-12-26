@@ -7,6 +7,9 @@
   <title>Ateliê — Organizador de Estudos</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -17,19 +20,19 @@
       <p class="auth-sub">Seu espaço calmo para estudar e se organizar.</p>
 
       <div class="auth-tabs">
-        <button id="tabLogin" class="active">Entrar</button>
-        <button id="tabRegister">Criar conta</button>
+        <button id="tabLogin" class="active" type="button">Entrar</button>
+        <button id="tabRegister" type="button">Criar conta</button>
       </div>
 
       <p id="authError" class="error-msg hidden"></p>
 
       <form id="loginForm">
         <div class="field">
-          <label>E-mail ou @usuário</label>
+          <label for="loginId">E-mail ou @usuário</label>
           <input id="loginId" class="input" required placeholder="voce@email.com" />
         </div>
         <div class="field">
-          <label>Senha</label>
+          <label for="loginPass">Senha</label>
           <input id="loginPass" type="password" class="input" required placeholder="••••••" />
         </div>
         <button type="submit" class="btn btn-full">Entrar no Ateliê</button>
@@ -37,23 +40,23 @@
 
       <form id="registerForm" class="hidden">
         <div class="field">
-          <label>Nome de exibição</label>
+          <label for="regName">Nome de exibição</label>
           <input id="regName" class="input" required placeholder="Ex: Ana Clara" />
         </div>
         <div class="field">
-          <label>Nome de usuário</label>
+          <label for="regUser">Nome de usuário</label>
           <input id="regUser" class="input" required placeholder="ex: anaclara" />
         </div>
         <div class="field">
-          <label>E-mail</label>
+          <label for="regEmail">E-mail</label>
           <input id="regEmail" type="email" class="input" required placeholder="voce@email.com" />
         </div>
         <div class="field">
-          <label>Senha</label>
+          <label for="regPass">Senha</label>
           <input id="regPass" type="password" class="input" required minlength="4" placeholder="Crie uma senha" />
         </div>
         <div class="field">
-          <label>Repetir senha</label>
+          <label for="regPass2">Repetir senha</label>
           <input id="regPass2" type="password" class="input" required placeholder="Repita a senha" />
         </div>
         <button type="submit" class="btn btn-full">Criar minha conta</button>
@@ -65,20 +68,20 @@
   <div id="appShell" class="app-shell hidden">
     <aside class="sidebar">
       <div class="brand">Ateliê</div>
-      <button class="nav-btn active" data-view="home">Visão Geral</button>
-      <button class="nav-btn" data-view="calendar">Calendário & Tarefas</button>
-      <button class="nav-btn" data-view="notes">Resumos</button>
-      <button class="nav-btn" data-view="cards">Flashcards</button>
-      <button class="nav-btn" data-view="quiz">Quiz</button>
-      <button class="nav-btn" data-view="settings">Configurações</button>
+      <button class="nav-btn active" data-view="home" type="button">Visão Geral</button>
+      <button class="nav-btn" data-view="calendar" type="button">Calendário & Tarefas</button>
+      <button class="nav-btn" data-view="notes" type="button">Resumos</button>
+      <button class="nav-btn" data-view="cards" type="button">Flashcards</button>
+      <button class="nav-btn" data-view="quiz" type="button">Quiz</button>
+      <button class="nav-btn" data-view="settings" type="button">Configurações</button>
       <div class="sidebar-footer">
-        <button id="logoutBtn" class="nav-btn">Sair da conta</button>
+        <button id="logoutBtn" class="nav-btn" type="button">Sair da conta</button>
       </div>
     </aside>
 
     <main class="main" id="mainView"></main>
   </div>
 
-  <script src="./app.js"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
