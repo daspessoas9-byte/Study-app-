@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#B08968" />
+  <title>Ateliê — Organizador de Estudos</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <h1>Ateliê</h1>
+      <p class="auth-sub">Seu espaço calmo para estudar e se organizar.</p>
+
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active">Entrar</button>
+        <button id="tabRegister">Criar conta</button>
+      </div>
+
+      <p id="authError" class="error-msg hidden"></p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label>E-mail ou @usuário</label>
+          <input id="loginId" class="input" required placeholder="voce@email.com" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input id="loginPass" type="password" class="input" required placeholder="••••••" />
+        </div>
+        <button type="submit" class="btn btn-full">Entrar no Ateliê</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <div class="field">
+          <label>Nome de exibição</label>
+          <input id="regName" class="input" required placeholder="Ex: Ana Clara" />
+        </div>
+        <div class="field">
+          <label>Nome de usuário</label>
+          <input id="regUser" class="input" required placeholder="ex: anaclara" />
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input id="regEmail" type="email" class="input" required placeholder="voce@email.com" />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input id="regPass" type="password" class="input" required minlength="4" placeholder="Crie uma senha" />
+        </div>
+        <div class="field">
+          <label>Repetir senha</label>
+          <input id="regPass2" type="password" class="input" required placeholder="Repita a senha" />
+        </div>
+        <button type="submit" class="btn btn-full">Criar minha conta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- APP PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">Ateliê</div>
+      <button class="nav-btn active" data-view="home">Visão Geral</button>
+      <button class="nav-btn" data-view="calendar">Calendário & Tarefas</button>
+      <button class="nav-btn" data-view="notes">Resumos</button>
+      <button class="nav-btn" data-view="cards">Flashcards</button>
+      <button class="nav-btn" data-view="quiz">Quiz</button>
+      <button class="nav-btn" data-view="settings">Configurações</button>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="nav-btn">Sair da conta</button>
+      </div>
+    </aside>
+
+    <main class="main" id="mainView"></main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
