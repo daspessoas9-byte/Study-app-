@@ -17,7 +17,7 @@ async function callGemini(apiKey, parts, systemInstruction = "") {
     throw new Error("Adicione a sua chave de API do Gemini em Configurações.");
   }
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
   const body = {
     contents: [{ role: "user", parts }]
   };
@@ -28,7 +28,10 @@ async function callGemini(apiKey, parts, systemInstruction = "") {
 
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey
+    },
     body: JSON.stringify(body)
   });
 
@@ -45,10 +48,9 @@ async function callGemini(apiKey, parts, systemInstruction = "") {
 
 function extractJsonArray(rawText) {
   const cleaned = rawText.replace(/```json|```/gi, "").trim();
-  const start = cleaned.indexOf("[");
-  const end = cleaned.lastIndexOf("]");
-  if (start === -1 || end === -1) throw new Error("Não foi possível ler o formato JSON retornado pela IA.");
-  return JSON.parse(cleaned.slice(start, end + 1));
+  const match = cleaned.match(/\[[\s\S]*\]/);
+  if (!match) throw new Error("Não foi possível ler o formato JSON retornado pela IA.");
+  return JSON.parse(match[0]);
 }
 
 export const StudyAI = {
@@ -59,13 +61,13 @@ export const StudyAI = {
       parts.push({ inlineData: { mimeType: media.mimeType, data: media.data } });
     }
     parts.push({
-      text: `Crie um resumo claro, didático e bem estruturado em português de Portugal para a matéria "${subject || "Geral"}". Use tópicos curtos, conceitos-chave e uma revisão final rápida.\n\nContexto adicional:\n${notesText || "Sem texto extra."}`
+      text: `Crie um resumo claro, didático e bem estruturado em português para a matéria "${subject || "Geral"}". Use tópicos curtos, conceitos-chave e uma revisão final rápida.\n\nContexto adicional:\n${notesText || "Sem texto extra."}`
     });
 
     return callGemini(
       apiKey,
       parts,
-      "És um assistente de estudos calmo, objetivo e rigoroso."
+      "Você é um assistente de estudos calmo, objetivo e rigoroso."
     );
   },
 
@@ -76,10 +78,10 @@ export const StudyAI = {
       parts.push({ inlineData: { mimeType: media.mimeType, data: media.data } });
     }
     parts.push({
-      text: `Gera ${count} flashcards de estudo em português de Portugal sobre "${topic || subject || "o material enviado"}". Responde APENAS com um array JSON no formato [{"q":"pergunta","a":"resposta"}].`
+      text: `Gere ${count} flashcards de estudo em português sobre "${topic || subject || "o material enviado"}". Responda APENAS com um array JSON no formato [{"q":"pergunta","a":"resposta"}].`
     });
 
-    const raw = await callGemini(apiKey, parts, "Responde exclusivamente em JSON válido.");
+    const raw = await callGemini(apiKey, parts, "Responda exclusivamente em JSON válido.");
     return extractJsonArray(raw);
   },
 
@@ -90,10 +92,10 @@ export const StudyAI = {
       parts.push({ inlineData: { mimeType: media.mimeType, data: media.data } });
     }
     parts.push({
-      text: `Gera ${count} questões de escolha múltipla em português de Portugal sobre "${topic || subject || "o material enviado"}". Responde APENAS com um array JSON no formato [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}].`
+      text: `Gere ${count} questões de múltipla escolha em português sobre "${topic || subject || "o material enviado"}". Responda APENAS com um array JSON no formato [{"question":"...","options":["A","B","C","D"],"answerIndex":0,"explanation":"..."}].`
     });
 
-    const raw = await callGemini(apiKey, parts, "Responde exclusivamente em JSON válido.");
+    const raw = await callGemini(apiKey, parts, "Responda exclusivamente em JSON válido.");
     return extractJsonArray(raw);
   }
 };
