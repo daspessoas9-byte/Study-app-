@@ -1,0 +1,11 @@
+{
+  "name": "Ateliê — Organizador de Estudos",
+  "short_name": "Ateliê",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F2EC",
+  "theme_color": "#B08968",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
