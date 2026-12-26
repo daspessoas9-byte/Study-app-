@@ -1,5 +1,5 @@
-const CACHE = "atelie-v3";
-const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./icon.svg"];
+const CACHE = "atelie-v4";
+const ASSETS = ["./", "./index.html", "./style.css", "./app.js", "./ai.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
